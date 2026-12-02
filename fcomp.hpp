@@ -1,21 +1,16 @@
 #ifndef FCOMP_HPP
 #define FCOMP_HPP
 
-#include <iostream>
 #include <string>
-#include <fstream>
 #include <vector>
-#include <array>
 
 #include "diff.hpp"
 
-#define MAXLINES 1000
-#define ORIGIN MAXLINES
+#define MAX_CHANGES 1000
+#define ORIGIN MAX_CHANGES
 
-using namespace std;
-
-vector<string> load_file(ifstream&);
-void diff(ifstream&, ifstream&);
-
+bool load_file(const std::string& path, std::vector<std::string>& lines);
+bool diff(const std::vector<std::string>& A, const std::vector<std::string>& B,
+          Diff& result);
 
 #endif
